@@ -22,6 +22,16 @@ const btnPrimary =
 const btnOutline =
   "inline-flex h-11 items-center justify-center rounded-full border border-border bg-background/50 backdrop-blur-sm px-6 text-sm font-medium transition-all hover:scale-105 hover:bg-background hover:shadow-lg hover:shadow-border/20 active:scale-[0.98]";
 
+const products = [
+  {
+    title: "Sentinel Dashboard",
+    description:
+      "Real-time ROAS dashboard for e-commerce. Combines Google Ads campaign performance, Shopify revenue data, and cross-platform metrics into a single view for store owners and agencies.",
+    href: "https://sentinel-dashboard-one.vercel.app",
+    tags: ["Google Ads API", "Shopify API", "ROAS"],
+  },
+];
+
 const services = [
   {
     title: "E-Commerce Tooling",
@@ -40,7 +50,7 @@ const services = [
   {
     title: "ROAS & Ad Intelligence",
     description:
-      "Real-time dashboards powered by the Google Ads API that give businesses and agencies insight into campaign performance and budget allocation.",
+      "Real-time dashboards powered by the Google Ads API that give businesses and agencies insight into campaign performance and budget allocation. Our Google Ads API integration reads campaign metrics, conversion data, and budget allocation from our users' own Google Ads accounts (with their explicit OAuth consent) to power real-time performance dashboards. We do not modify campaigns or access billing information.",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 3v18h18" />
@@ -161,9 +171,9 @@ export default function Home() {
                 </Link>
               </Magnetic>
               <Magnetic>
-                <Link href="/contact" className={btnOutline}>
+                <a href="mailto:support@invicta-media.co" className={btnOutline}>
                   Get in Touch
-                </Link>
+                </a>
               </Magnetic>
             </div>
           </FadeUp>
@@ -276,6 +286,67 @@ export default function Home() {
                           <path d="M3 8h10M9 4l4 4-4 4" />
                         </svg>
                       </div>
+                    </CardContent>
+                  </Card>
+                </TiltCard>
+              </FadeUp>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AnimatedDivider className="mx-auto max-w-6xl" />
+
+      {/* ═══════════════════════════════════════════
+          PRODUCTS — Tools we ship
+          ═══════════════════════════════════════════ */}
+      <section className="relative overflow-hidden py-24 sm:py-32">
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="mx-auto max-w-2xl text-center">
+            <FadeUp>
+              <p className="text-sm font-medium text-[#ec4899] uppercase tracking-widest">Products</p>
+            </FadeUp>
+            <FadeUp delay={0.1}>
+              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                Tools we ship
+              </h2>
+            </FadeUp>
+            <FadeUp delay={0.2}>
+              <p className="mt-4 text-muted-foreground text-lg">
+                Software products we&apos;ve built and operate for e-commerce teams.
+              </p>
+            </FadeUp>
+          </div>
+
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product, i) => (
+              <FadeUp key={product.title} delay={0.1 + i * 0.15}>
+                <TiltCard>
+                  <Card className="group relative overflow-hidden border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-500 hover:border-[#ec4899]/20 hover:shadow-2xl hover:shadow-[#ec4899]/5">
+                    <CardContent className="relative pt-8 pb-8">
+                      <h3 className="font-heading text-xl font-semibold">{product.title}</h3>
+                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{product.description}</p>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {product.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-border/50 bg-muted/40 px-2.5 py-0.5 text-xs text-muted-foreground"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <a
+                        href={product.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-6 inline-flex items-center text-sm font-medium text-[#ec4899] transition-all hover:translate-x-0.5"
+                      >
+                        Open tool
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" className="ml-1">
+                          <path d="M3 8h10M9 4l4 4-4 4" />
+                        </svg>
+                      </a>
                     </CardContent>
                   </Card>
                 </TiltCard>

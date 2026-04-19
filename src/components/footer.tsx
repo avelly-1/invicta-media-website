@@ -60,6 +60,24 @@ export function Footer() {
           </div>
         </div>
 
+        <div className="mt-8 border-t border-border pt-6">
+          <h3 className="font-heading text-sm font-semibold">Contact</h3>
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+            <li>
+              General:{" "}
+              <a href="mailto:info@invicta-media.co" className="hover:text-foreground transition-colors">
+                info@invicta-media.co
+              </a>
+            </li>
+            <li>
+              Support:{" "}
+              <a href="mailto:support@invicta-media.co" className="hover:text-foreground transition-colors">
+                support@invicta-media.co
+              </a>
+            </li>
+          </ul>
+        </div>
+
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 sm:flex-row">
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Invicta Media. All rights reserved.
@@ -71,8 +89,8 @@ export function Footer() {
             <Link href="/terms" className="hover:text-foreground transition-colors">
               Terms
             </Link>
-            <a href="mailto:info@invicta-media.co" className="hover:text-foreground transition-colors">
-              info@invicta-media.co
+            <a href="mailto:support@invicta-media.co" className="hover:text-foreground transition-colors">
+              support@invicta-media.co
             </a>
           </div>
         </div>
