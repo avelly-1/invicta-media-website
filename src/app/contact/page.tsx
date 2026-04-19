@@ -36,10 +36,10 @@ export default function ContactPage() {
                 <p>
                   Or email us directly at{" "}
                   <a
-                    href="mailto:info@invicta-media.co"
+                    href="mailto:support@invicta-media.co"
                     className="underline text-foreground hover:text-[#6366f1] transition-colors"
                   >
-                    info@invicta-media.co
+                    support@invicta-media.co
                   </a>
                 </p>
               </div>

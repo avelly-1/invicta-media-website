@@ -29,7 +29,7 @@ export async function submitContact(
   if (!apiKey) {
     return {
       success: false,
-      error: "Contact form is not configured yet. Please email us directly at info@invicta-media.co",
+      error: "Contact form is not configured yet. Please email us directly at support@invicta-media.co",
     };
   }
 
@@ -37,7 +37,7 @@ export async function submitContact(
 
   const { error } = await resend.emails.send({
     from: "Invicta Media Website <onboarding@resend.dev>",
-    to: ["info@invicta-media.co"],
+    to: ["support@invicta-media.co"],
     replyTo: email,
     subject: `Contact Form: ${name}${company ? ` (${company})` : ""}`,
     text: [

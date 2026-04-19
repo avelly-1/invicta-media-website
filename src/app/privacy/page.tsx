@@ -251,14 +251,6 @@ export default function PrivacyPolicyPage() {
               support@invicta-media.co
             </a>
             <br />
-            General:{" "}
-            <a
-              href="mailto:info@invicta-media.co"
-              className="underline text-foreground hover:text-primary"
-            >
-              info@invicta-media.co
-            </a>
-            <br />
             Website:{" "}
             <a
               href="https://invicta-media.co"

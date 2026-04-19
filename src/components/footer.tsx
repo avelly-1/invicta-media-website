@@ -64,12 +64,6 @@ export function Footer() {
           <h3 className="font-heading text-sm font-semibold">Contact</h3>
           <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
             <li>
-              General:{" "}
-              <a href="mailto:info@invicta-media.co" className="hover:text-foreground transition-colors">
-                info@invicta-media.co
-              </a>
-            </li>
-            <li>
               Support:{" "}
               <a href="mailto:support@invicta-media.co" className="hover:text-foreground transition-colors">
                 support@invicta-media.co
