@@ -308,7 +308,7 @@ export default function Home() {
             </FadeUp>
             <FadeUp delay={0.1}>
               <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                Tools we ship
+                Tools we are busy building
               </h2>
             </FadeUp>
             <FadeUp delay={0.2}>
