@@ -181,10 +181,10 @@ export default function PrivacyPolicyPage() {
           <p className="mt-2">
             To exercise any of these rights, please contact us at{" "}
             <a
-              href="mailto:info@invicta-media.co"
+              href="mailto:support@invicta-media.co"
               className="underline text-foreground hover:text-primary"
             >
-              info@invicta-media.co
+              support@invicta-media.co
             </a>
             .
           </p>
@@ -230,13 +230,28 @@ export default function PrivacyPolicyPage() {
             12. Contact Us
           </h2>
           <p className="mt-2">
-            If you have any questions about this Privacy Policy, please contact
-            us at:
+            For questions about this privacy policy or how we handle data,
+            contact us at{" "}
+            <a
+              href="mailto:support@invicta-media.co"
+              className="underline text-foreground hover:text-primary"
+            >
+              support@invicta-media.co
+            </a>
+            .
           </p>
           <p className="mt-2">
             <strong className="text-foreground">Invicta Media</strong>
             <br />
-            Email:{" "}
+            Support:{" "}
+            <a
+              href="mailto:support@invicta-media.co"
+              className="underline text-foreground hover:text-primary"
+            >
+              support@invicta-media.co
+            </a>
+            <br />
+            General:{" "}
             <a
               href="mailto:info@invicta-media.co"
               className="underline text-foreground hover:text-primary"
