@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { FadeIn } from "@/components/fade-in";
-import { AnimatedHero } from "@/components/animated-hero";
-
-const btnPrimary =
-  "inline-flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80";
+import Link from "next/link";
+import { ArrowIcon, Eyebrow, Magnetic, Reveal, SplitText, Tilt, btnPrimary } from "@/components/site/fx";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -60,120 +54,106 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <AnimatedHero>
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-          <div className="mx-auto max-w-2xl text-center">
-            <FadeIn>
-              <Badge variant="secondary" className="mb-4">
-                What We Build
-              </Badge>
-            </FadeIn>
-            <FadeIn delay={100}>
-              <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">
-                Our Services
-              </h1>
-            </FadeIn>
-            <FadeIn delay={200}>
-              <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                We&apos;re an agency that builds tools for e-commerce businesses and
-                agencies — combining store management expertise with custom software
-                development.
-              </p>
-            </FadeIn>
-          </div>
+      <section className="relative overflow-hidden px-6 pb-20 pt-44 sm:pb-28 sm:pt-52">
+        <div aria-hidden className="pointer-events-none absolute right-[-10%] top-0 h-[60vmin] w-[60vmin] rounded-full bg-[#7c4dff]/25 blur-[140px]" />
+        <div aria-hidden className="pointer-events-none absolute left-[-10%] top-1/2 h-[50vmin] w-[50vmin] rounded-full bg-[#3b7bff]/15 blur-[140px]" />
+        <div className="relative mx-auto max-w-6xl">
+          <Reveal>
+            <Eyebrow>What we build</Eyebrow>
+          </Reveal>
+          <h1 className="mt-8 max-w-4xl font-heading text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+            <SplitText text="Our" /> <SplitText text="services" delay={0.1} wordClassName="font-serif font-normal italic text-gradient pr-2" />
+          </h1>
+          <Reveal delay={0.3}>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              We&apos;re an agency that builds tools for e-commerce businesses and agencies — combining store management
+              expertise with custom software development.
+            </p>
+          </Reveal>
         </div>
-      </AnimatedHero>
-
-      <Separator />
+      </section>
 
       {/* Services detail */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute right-0 top-1/3 h-64 w-64 rounded-full bg-[#a855f7]/5 blur-3xl animate-float-delayed" />
-          <div className="absolute left-0 bottom-1/4 h-48 w-48 rounded-full bg-[#6366f1]/5 blur-3xl animate-float" />
-        </div>
-
-        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
-          <div className="space-y-12">
-            {services.map((service, i) => (
-              <FadeIn key={service.title} delay={i * 100}>
-                <Card className="transition-all duration-300 hover:shadow-md">
-                  <CardContent className="pt-6">
-                    <div className="flex flex-col gap-6 lg:flex-row lg:gap-12">
-                      <div className="flex-1">
-                        <Badge variant="outline" className="mb-3">
+      <section className="relative px-6 pb-28 sm:pb-40">
+        <div className="mx-auto max-w-6xl space-y-6">
+          {services.map((service, i) => (
+            <Reveal key={service.title} delay={0.05}>
+              <Tilt max={4}>
+                <article className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#12111a] p-8 sm:p-12">
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full blur-[110px]"
+                    style={{ background: ["rgba(59,123,255,0.35)", "rgba(124,77,255,0.4)", "rgba(244,114,246,0.35)"][i % 3] }}
+                  />
+                  <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+                    <div>
+                      <div className="flex items-center gap-4">
+                        <span className="font-serif text-5xl italic leading-none text-gradient">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                           {service.badge}
-                        </Badge>
-                        <h2 className="font-heading text-2xl font-bold">
-                          {service.title}
-                        </h2>
-                        <p className="mt-3 text-muted-foreground leading-relaxed">
-                          {service.description}
-                        </p>
+                        </span>
                       </div>
-                      <div className="lg:w-80 shrink-0">
-                        <h3 className="text-sm font-semibold mb-3">Key Capabilities</h3>
-                        <ul className="space-y-2">
-                          {service.features.map((feature) => (
-                            <li key={feature} className="flex items-start gap-2 text-sm text-muted-foreground">
-                              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="mt-0.5 shrink-0 text-[#6366f1]">
-                                <path d="M13.3 4.3 6 11.6 2.7 8.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <h2 className="mt-8 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{service.title}</h2>
+                      <p className="mt-5 leading-relaxed text-muted-foreground">{service.description}</p>
                     </div>
-                  </CardContent>
-                </Card>
-              </FadeIn>
-            ))}
-          </div>
+                    <div>
+                      <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground/70">Key capabilities</h3>
+                      <ul className="mt-5 space-y-px overflow-hidden rounded-2xl border border-white/[0.08]">
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-start gap-3 bg-white/[0.025] px-5 py-3.5 text-sm">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="mt-0.5 shrink-0 text-[#a47bff]">
+                              <path d="M13.3 4.3 6 11.6 2.7 8.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              </Tilt>
+            </Reveal>
+          ))}
         </div>
       </section>
-
-      <Separator />
 
       {/* About */}
-      <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-        <div className="mx-auto max-w-xl text-center">
-          <FadeIn>
-            <p className="text-sm font-medium text-[#a855f7] uppercase tracking-widest">About</p>
-            <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight">
-              Invicta Media
-            </h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">
-              We&apos;re an agency that builds tools for e-commerce businesses and agencies.
-              Shopify stores, Google Ads, custom dashboards — we connect the dots.
+      <section className="border-y border-white/[0.07] px-6 py-28 sm:py-36">
+        <div className="mx-auto max-w-3xl text-center">
+          <Reveal>
+            <Eyebrow>About</Eyebrow>
+            <p className="mt-8 font-heading text-3xl font-medium leading-[1.2] tracking-[-0.025em] sm:text-4xl">
+              We&apos;re an agency that builds tools for e-commerce businesses and agencies. Shopify stores, Google Ads, custom
+              dashboards — <span className="font-serif italic text-gradient">we connect the dots.</span>
             </p>
-          </FadeIn>
+          </Reveal>
         </div>
       </section>
 
-      <Separator />
-
       {/* CTA */}
-      <AnimatedHero>
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-          <FadeIn>
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="font-heading text-3xl font-bold tracking-tight">
-                Need tools for your e-commerce business?
-              </h2>
-              <p className="mt-4 text-muted-foreground">
-                We help e-commerce businesses and agencies build the software they
-                need. Let&apos;s talk about what we can create for you.
-              </p>
-              <div className="mt-8">
-                <a href="/contact" className={btnPrimary}>
+      <section className="relative overflow-hidden px-6 py-32 sm:py-44">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[50vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7c4dff]/20 blur-[140px]" />
+        <div className="relative mx-auto max-w-3xl text-center">
+          <h2 className="font-heading text-4xl font-semibold leading-[1] tracking-[-0.04em] sm:text-6xl">
+            <SplitText text="Need tools for your" />{" "}
+            <SplitText text="e-commerce business?" delay={0.15} wordClassName="font-serif font-normal italic text-gradient pr-1" />
+          </h2>
+          <Reveal delay={0.2}>
+            <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
+              We help e-commerce businesses and agencies build the software they need. Let&apos;s talk about what we can create
+              for you.
+            </p>
+            <div className="mt-10">
+              <Magnetic>
+                <Link href="/contact" className={btnPrimary}>
                   Contact Us
-                </a>
-              </div>
+                  <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Magnetic>
             </div>
-          </FadeIn>
+          </Reveal>
         </div>
-      </AnimatedHero>
+      </section>
     </>
   );
 }

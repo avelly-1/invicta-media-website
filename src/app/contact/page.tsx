@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { AnimatedHero } from "@/components/animated-hero";
-import { FadeIn } from "@/components/fade-in";
+import { Eyebrow, Reveal, SplitText } from "@/components/site/fx";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
@@ -11,42 +10,38 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <AnimatedHero>
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-          <div className="mx-auto max-w-2xl">
-            <FadeIn>
-              <div className="text-center">
-                <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">
-                  Get in Touch
-                </h1>
-                <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                  Interested in working together? Tell us about your project and
-                  we&apos;ll get back to you as soon as possible.
-                </p>
-              </div>
-            </FadeIn>
+    <section className="relative overflow-hidden px-6 pb-28 pt-44 sm:pb-40 sm:pt-52">
+      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-[10%] h-[60vmin] w-[60vmin] rounded-full bg-[#7c4dff]/25 blur-[140px]" />
+      <div aria-hidden className="pointer-events-none absolute bottom-0 left-[-15%] h-[50vmin] w-[50vmin] rounded-full bg-[#3b7bff]/15 blur-[140px]" />
 
-            <FadeIn delay={150}>
-              <ContactForm />
-            </FadeIn>
-
-            <FadeIn delay={250}>
-              <div className="mt-10 text-center text-sm text-muted-foreground">
-                <p>
-                  Or email us directly at{" "}
-                  <a
-                    href="mailto:support@invicta-media.co"
-                    className="underline text-foreground hover:text-[#6366f1] transition-colors"
-                  >
-                    support@invicta-media.co
-                  </a>
-                </p>
-              </div>
-            </FadeIn>
-          </div>
+      <div className="relative mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div>
+          <Reveal>
+            <Eyebrow>Contact</Eyebrow>
+          </Reveal>
+          <h1 className="mt-8 font-heading text-[clamp(3rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+            <SplitText text="Get in" /> <SplitText text="touch" delay={0.1} wordClassName="font-serif font-normal italic text-gradient pr-2" />
+          </h1>
+          <Reveal delay={0.25}>
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
+              Interested in working together? Tell us about your project and we&apos;ll get back to you as soon as possible.
+            </p>
+            <div className="mt-12 border-t border-white/[0.08] pt-8">
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground/70">Or email us directly</p>
+              <a
+                href="mailto:support@invicta-media.co"
+                className="mt-3 inline-block font-heading text-2xl font-medium tracking-tight transition-colors hover:text-[#a47bff] sm:text-3xl"
+              >
+                support@invicta-media.co
+              </a>
+            </div>
+          </Reveal>
         </div>
-      </AnimatedHero>
-    </>
+
+        <Reveal delay={0.2}>
+          <ContactForm />
+        </Reveal>
+      </div>
+    </section>
   );
 }

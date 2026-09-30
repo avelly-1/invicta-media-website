@@ -15,7 +15,7 @@ export function ContactForm() {
 
   if (state.success) {
     return (
-      <Card className="mt-10">
+      <Card className="rounded-[2rem] border border-white/10 bg-[#12111a]/80 p-2 ring-0 backdrop-blur-xl sm:p-4">
         <CardContent className="pt-6">
           <div className="text-center py-8">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">
@@ -34,7 +34,7 @@ export function ContactForm() {
   }
 
   return (
-    <Card className="mt-10">
+    <Card className="rounded-[2rem] border border-white/10 bg-[#12111a]/80 p-2 ring-0 backdrop-blur-xl sm:p-4">
       <CardContent className="pt-6">
         <form action={formAction} className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -95,7 +95,7 @@ export function ContactForm() {
             </div>
           )}
 
-          <Button type="submit" className="w-full" disabled={isPending}>
+          <Button type="submit" className="h-12 w-full rounded-full bg-white text-black hover:bg-white/90" disabled={isPending}>
             {isPending ? (
               <span className="flex items-center gap-2">
                 <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">

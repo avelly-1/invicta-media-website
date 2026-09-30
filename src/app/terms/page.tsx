@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <section className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <section className="mx-auto max-w-3xl px-6 pb-16 pt-36 sm:pb-24 sm:pt-44">
       <h1 className="font-heading text-4xl font-bold tracking-tight">
         Terms of Service
       </h1>

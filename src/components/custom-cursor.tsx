@@ -1,138 +1,83 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useState, useSyncExternalStore } from "react";
+
+const INTERACTIVE = "a, button, [role='button'], input, textarea, select, label, [data-cursor]";
+
+const FINE_POINTER = "(pointer: fine)";
+const subscribe = (cb: () => void) => {
+  const mq = window.matchMedia(FINE_POINTER);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
 
 export function CustomCursor() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const enabled = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(FINE_POINTER).matches,
+    () => false,
+  );
+  const [hovering, setHovering] = useState(false);
+  const [label, setLabel] = useState<string | null>(null);
+  const [pressed, setPressed] = useState(false);
+
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const ringX = useSpring(x, { stiffness: 350, damping: 30, mass: 0.5 });
+  const ringY = useSpring(y, { stiffness: 350, damping: 30, mass: 0.5 });
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!enabled) return;
+    document.documentElement.classList.add("has-custom-cursor");
 
-    // Check for touch device — skip custom cursor
-    if ("ontouchstart" in window) return;
-
-    let mouseX = -100;
-    let mouseY = -100;
-    let animationId: number;
-
-    const trail: { x: number; y: number; age: number }[] = [];
-    const maxTrailLength = 35;
-
-    const resize = () => {
-      canvas.width = window.innerWidth * window.devicePixelRatio;
-      canvas.height = window.innerHeight * window.devicePixelRatio;
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    const move = (e: PointerEvent) => {
+      x.set(e.clientX);
+      y.set(e.clientY);
+      const target = (e.target as HTMLElement | null)?.closest?.(INTERACTIVE) as HTMLElement | null;
+      setHovering(!!target);
+      setLabel(target?.dataset.cursor ?? null);
     };
+    const down = () => setPressed(true);
+    const up = () => setPressed(false);
 
-    const handleMouse = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-
-    const animate = () => {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-      // Add current position to trail
-      trail.push({ x: mouseX, y: mouseY, age: 0 });
-      if (trail.length > maxTrailLength) trail.shift();
-
-      // Age all points
-      trail.forEach((p) => p.age++);
-
-      // Draw trail
-      for (let i = 1; i < trail.length; i++) {
-        const p = trail[i];
-        const prev = trail[i - 1];
-        const progress = i / trail.length;
-        const alpha = progress * 0.6;
-        const size = progress * 20 + 4;
-
-        // Gradient colors: blue -> purple -> pink (logo colors)
-        const r = Math.round(99 + (236 - 99) * progress);   // #6366f1 -> #ec4899
-        const g = Math.round(102 + (72 - 102) * progress);
-        const b = Math.round(241 + (153 - 241) * progress);
-
-        // Glow circle
-        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, size);
-        gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha})`);
-        gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
-        ctx.fillStyle = gradient;
-        ctx.fill();
-
-        // Connecting line
-        if (i > 0) {
-          ctx.beginPath();
-          ctx.moveTo(prev.x, prev.y);
-          ctx.lineTo(p.x, p.y);
-          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha * 0.3})`;
-          ctx.lineWidth = progress * 3;
-          ctx.stroke();
-        }
-      }
-
-      // Main cursor dot
-      if (trail.length > 0) {
-        const last = trail[trail.length - 1];
-        const gradient = ctx.createRadialGradient(last.x, last.y, 0, last.x, last.y, 30);
-        gradient.addColorStop(0, "rgba(168, 85, 247, 0.4)");
-        gradient.addColorStop(0.4, "rgba(99, 102, 241, 0.15)");
-        gradient.addColorStop(1, "rgba(236, 72, 153, 0)");
-        ctx.beginPath();
-        ctx.arc(last.x, last.y, 30, 0, Math.PI * 2);
-        ctx.fillStyle = gradient;
-        ctx.fill();
-
-        // Bright core
-        ctx.beginPath();
-        ctx.arc(last.x, last.y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        ctx.fill();
-      }
-
-      animationId = requestAnimationFrame(animate);
-    };
-
-    // Hide default cursor
-    document.body.style.cursor = "none";
-    document.querySelectorAll("a, button, [role='button'], input, textarea, select, label").forEach((el) => {
-      (el as HTMLElement).style.cursor = "none";
-    });
-
-    // MutationObserver to hide cursor on dynamically added elements
-    const observer = new MutationObserver(() => {
-      document.querySelectorAll("a, button, [role='button'], input, textarea, select, label").forEach((el) => {
-        (el as HTMLElement).style.cursor = "none";
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    resize();
-    animate();
-    window.addEventListener("mousemove", handleMouse, { passive: true });
-    window.addEventListener("resize", resize);
-
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
     return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("mousemove", handleMouse);
-      window.removeEventListener("resize", resize);
-      observer.disconnect();
-      document.body.style.cursor = "";
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      document.documentElement.classList.remove("has-custom-cursor");
     };
-  }, []);
+  }, [enabled, x, y]);
+
+  if (!enabled) return null;
+
+  const ringSize = label ? 84 : hovering ? 56 : 34;
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-[9999]"
-      aria-hidden="true"
-    />
+    <>
+      <motion.div
+        aria-hidden
+        className="pointer-events-none fixed left-0 top-0 z-[9999] flex items-center justify-center rounded-full border border-white/40 mix-blend-difference"
+        style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
+        animate={{
+          width: ringSize,
+          height: ringSize,
+          scale: pressed ? 0.85 : 1,
+          backgroundColor: label ? "rgba(255,255,255,1)" : hovering ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0)",
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      >
+        {label && <span className="text-[11px] font-medium uppercase tracking-widest text-black">{label}</span>}
+      </motion.div>
+      <motion.div
+        aria-hidden
+        className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full bg-white mix-blend-difference"
+        style={{ x, y, translateX: "-50%", translateY: "-50%" }}
+        animate={{ opacity: label ? 0 : 1 }}
+      />
+    </>
   );
 }
